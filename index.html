@@ -1,89 +1,1280 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" id="htmlRoot">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>قائمة مشترياتي</title>
-  <link href="https://cdn.tailwindcss.com/3.4.17" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GREEN PDF - مساحة عمل المستندات الاحترافية</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        greenBrand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
 </head>
-<body class="bg-gray-50 text-gray-900 font-cairo min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-cairo">
 
-  <!-- Header -->
-  <header class="bg-white shadow-sm border-b border-gray-200 px-4 py-5 flex items-center justify-between">
-    <div>
-      <h1 class="text-xl font-bold text-gray-900">قائمة مشترياتي</h1>
-      <p class="text-xs text-gray-500 mt-0.5" id="summaryText">0 عناصر • المجموع: 0.00 ريال</p>
-    </div>
-    <button id="clearCompletedBtn" class="text-xs text-red-500 hover:text-red-700 font-medium px-2 py-1 rounded hover:bg-red-50 transition">
-      مسح المكتمل
-    </button>
-  </header>
+    <!-- Header / Navbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo & Title -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+                <div class="w-12 h-12 bg-green-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-green-600/30">
+                    <i class="fa-solid fa-file-pdf text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
+                        GREEN <span class="text-green-600">PDF</span>
+                    </h1>
+                    <p class="text-xs text-slate-500 font-medium" data-i18n="subtitle">مساحة عمل المستندات المتكاملة</p>
+                </div>
+            </div>
 
-  <!-- Add Item Form -->
-  <section class="bg-white shadow-sm border-b border-gray-200 px-4 py-4">
-    <form id="itemForm" class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
-      <div class="flex flex-col">
-        <label class="text-xs font-medium text-gray-600 mb-1">اسم المنتج</label>
-        <input type="text" id="itemName" placeholder="مثل: حليب" class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
-      </div>
-      <div class="flex flex-col">
-        <label class="text-xs font-medium text-gray-600 mb-1">السعر</label>
-        <input type="number" id="itemPrice" step="0.01" min="0" placeholder="0.00" class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
-      </div>
-      <div class="flex flex-col">
-        <label class="text-xs font-medium text-gray-600 mb-1">الكمية</label>
-        <input type="number" id="itemQty" min="1" value="1" class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
-      </div>
-      <button type="submit" id="addBtn" class="bg-indigo-600 text-white px-4 py-2.5 rounded-lg font-medium hover:bg-indigo-700 active:bg-indigo-800 transition shadow-sm flex items-center justify-center gap-2">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-        </svg>
-        إضافة
-      </button>
-    </form>
-    <p id="formError" class="text-xs text-red-600 mt-2 hidden"></p>
-  </section>
+            <!-- Search Bar -->
+            <div class="hidden md:flex items-center flex-1 max-w-md mx-8">
+                <div class="relative w-full">
+                    <span class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="globalSearch" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن مستند أو أداة..." class="w-full ps-10 pe-4 py-2.5 bg-slate-100 border border-transparent rounded-xl text-sm focus:outline-none focus:bg-white focus:border-green-500 transition-all">
+                </div>
+            </div>
 
-  <!-- Items List -->
-  <section class="flex-1 overflow-y-auto px-4 pb-24">
-    <ul id="itemsList" class="space-y-2">
-      <!-- Items injected here -->
-    </ul>
-    <div id="emptyState" class="hidden flex flex-col items-center justify-center py-20 text-center">
-      <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-        </svg>
-      </div>
-      <h3 class="text-lg font-semibold text-gray-800">قائمتك فارغة</h3>
-      <p class="text-gray-500 mt-1">أضف منتجاً لتبدأ التسوق</p>
-    </div>
-  </section>
+            <!-- Actions & Language Switcher -->
+            <div class="flex items-center gap-3">
+                <!-- Language Selector Dropdown -->
+                <div class="relative">
+                    <button id="langDropdownBtn" onclick="toggleLangMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors">
+                        <i class="fa-solid fa-globe text-green-600"></i>
+                        <span id="currentLangName">العربية</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+                    </button>
+                    <div id="langMenu" class="hidden absolute start-0 mt-2 w-44 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50">
+                        <button onclick="changeLanguage('ar', 'العربية')" class="w-full text-start px-4 py-2 text-sm text-slate-700 hover:bg-green-50 hover:text-green-700 flex items-center justify-between"><span>العربية</span> <span class="text-xs text-slate-400">AR</span></button>
+                        <button onclick="changeLanguage('en', 'English')" class="w-full text-start px-4 py-2 text-sm text-slate-700 hover:bg-green-50 hover:text-green-700 flex items-center justify-between"><span>English</span> <span class="text-xs text-slate-400">EN</span></button>
+                        <button onclick="changeLanguage('zh', '中文')" class="w-full text-start px-4 py-2 text-sm text-slate-700 hover:bg-green-50 hover:text-green-700 flex items-center justify-between"><span>中文</span> <span class="text-xs text-slate-400">ZH</span></button>
+                        <button onclick="changeLanguage('fr', 'Français')" class="w-full text-start px-4 py-2 text-sm text-slate-700 hover:bg-green-50 hover:text-green-700 flex items-center justify-between"><span>Français</span> <span class="text-xs text-slate-400">FR</span></button>
+                        <button onclick="changeLanguage('es', 'Español')" class="w-full text-start px-4 py-2 text-sm text-slate-700 hover:bg-green-50 hover:text-green-700 flex items-center justify-between"><span>Español</span> <span class="text-xs text-slate-400">ES</span></button>
+                        <button onclick="changeLanguage('pt', 'Português')" class="w-full text-start px-4 py-2 text-sm text-slate-700 hover:bg-green-50 hover:text-green-700 flex items-center justify-between"><span>Português</span> <span class="text-xs text-slate-400">PT</span></button>
+                    </div>
+                </div>
 
-  <!-- Bottom Navigation -->
-  <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50">
-    <div class="max-w-md mx-auto px-4 py-2">
-      <div class="flex justify-around items-center">
-        <a href="#" class="flex flex-col items-center justify-center w-full text-indigo-600 font-bold text-sm">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-          </svg>
-          <span>القائمة</span>
-        </a>
-        <a href="#" class="flex flex-col items-center justify-center w-full text-gray-400 hover:text-gray-600 font-bold text-sm transition">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-          </svg>
-          <span>الإعدادات</span>
-        </a>
-      </div>
-    </div>
-  </nav>
+                <!-- Pro Badge -->
+                <button onclick="alertPro()" class="hidden sm:flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl text-sm font-bold shadow-md shadow-orange-500/20 hover:opacity-95 transition">
+                    <i class="fa-solid fa-crown text-amber-200"></i>
+                    <span>PRO</span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-  <script src="app.js"></script>
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- HOME TAB / DASHBOARD -->
+        <div id="tab-home" class="space-y-8 animate-fadeIn">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden bg-gradient-to-r from-green-900 via-green-800 to-slate-900 rounded-3xl p-8 md:p-12 text-white shadow-2xl">
+                <div class="absolute -start-10 -bottom-10 w-80 h-80 bg-green-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-green-500/20 border border-green-400/30 rounded-full text-green-300 text-xs font-semibold mb-4">
+                        <i class="fa-solid fa-sparkles"></i> <span data-i18n="heroBadge">الجيل القادم من إدارة المستندات</span>
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-4" data-i18n="heroTitle">
+                        اقرأ، حرّر، حوّل، ووقّع مستنداتك باحترافية تامة
+                    </h2>
+                    <p class="text-slate-300 text-sm md:text-base mb-8 leading-relaxed" data-i18n="heroSubtitle">
+                        مجموعة أداوت متكاملة تعمل محلياً وبأعلى معايير الأمان لحماية ملفاتك وضمان جودتها المطلقة.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="triggerFileInput()" class="px-6 py-3.5 bg-green-500 hover:bg-green-600 text-white font-bold rounded-2xl shadow-lg shadow-green-600/30 flex items-center gap-2 transition">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <span data-i18n="openFileBtn">فتح ملف PDF</span>
+                        </button>
+                        <button onclick="openSection('ocr')" class="px-6 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-bold rounded-2xl border border-white/20 flex items-center gap-2 transition">
+                            <i class="fa-solid fa-camera"></i>
+                            <span data-i18n="scanBtn">مسح ضوئي OCR</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 Sections Grid (الأقسام العشرة الرئيسية) -->
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-cubes text-green-600"></i>
+                        <span data-i18n="sectionsTitle">الأقسام العشرة الاحترافية</span>
+                    </h3>
+                    <span class="text-xs font-semibold text-slate-500 bg-slate-200 px-3 py-1 rounded-full" data-i18n="activeEngines">محركات نشطة</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- القسم الأول -->
+                    <div onclick="openSection('viewer')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-green-500 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-xl mb-4 group-hover:bg-green-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1" data-i18n="sec1Title">1. قارئ PDF احترافي</h4>
+                        <p class="text-xs text-slate-500" data-i18n="sec1Desc">عرض مستقر وسريع للصفحات والتكبير والتنقل.</p>
+                    </div>
+
+                    <!-- القسم الثاني -->
+                    <div onclick="openSection('editor')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-green-500 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-4 group-hover:bg-blue-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1" data-i18n="sec2Title">2. محرر PDF الحقيقي</h4>
+                        <p class="text-xs text-slate-500" data-i18n="sec2Desc">تعديل النصوص والكائنات وإضافة التعليقات.</p>
+                    </div>
+
+                    <!-- القسم الثالث -->
+                    <div onclick="openSection('pages')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-green-500 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-object-ungroup"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1" data-i18n="sec3Title">3. إدارة الصفحات</h4>
+                        <p class="text-xs text-slate-500" data-i18n="sec3Desc">دمج، تقسيم، ترتيب، وحذف وتدوير الصفحات.</p>
+                    </div>
+
+                    <!-- القسم الرابع -->
+                    <div onclick="openSection('convert')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-green-500 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-4 group-hover:bg-amber-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-right-left"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1" data-i18n="sec4Title">4. التحويل بين الصيغ</h4>
+                        <p class="text-xs text-slate-500" data-i18n="sec4Desc">Word, Excel, Images, PPT بكل دقة.</p>
+                    </div>
+
+                    <!-- القسم الخامس -->
+                    <div onclick="openSection('compress')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-green-500 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4 group-hover:bg-emerald-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-compress"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1" data-i18n="sec5Title">5. الضغط والتحسين</h4>
+                        <p class="text-xs text-slate-500" data-i18n="sec5Desc">تقليل الحجم مع الحفاظ التام على جودة العرض.</p>
+                    </div>
+
+                    <!-- القسم السادس -->
+                    <div onclick="openSection('ocr')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-green-500 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl mb-4 group-hover:bg-indigo-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-font"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1" data-i18n="sec6Title">6. الماسح الضوئي OCR</h4>
+                        <p class="text-xs text-slate-500" data-i18n="sec6Desc">استخراج النصوص العربية والإنجليزية من الصور.</p>
+                    </div>
+
+                    <!-- القسم السابع -->
+                    <div onclick="openSection('sign')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-green-500 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl mb-4 group-hover:bg-rose-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-signature"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1" data-i18n="sec7Title">7. التوقيع والنماذج</h4>
+                        <p class="text-xs text-slate-500" data-i18n="sec7Desc">توقيع رقمي متقدم وتعبئة النماذج بسهولة.</p>
+                    </div>
+
+                    <!-- القسم الثامن -->
+                    <div onclick="openSection('security')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-green-500 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-xl mb-4 group-hover:bg-cyan-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1" data-i18n="sec8Title">8. الأمان والخصوصية</h4>
+                        <p class="text-xs text-slate-500" data-i18n="sec8Desc">تشفير قوي بكلمة مرور وإزالة البيانات الحساسة.</p>
+                    </div>
+
+                    <!-- القسم التاسع -->
+                    <div onclick="openSection('ai')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-green-500 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center text-xl mb-4 group-hover:bg-violet-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1" data-i18n="sec9Title">9. الذكاء الاصطناعي</h4>
+                        <p class="text-xs text-slate-500" data-i18n="sec9Desc">تلخيص المستندات، الترجمة الفورية، وسؤال وجواب.</p>
+                    </div>
+
+                    <!-- القسم العاشر -->
+                    <div onclick="openSection('manager')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-green-500 hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer group">
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-folder-tree"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1" data-i18n="sec10Title">10. إدارة المستندات</h4>
+                        <p class="text-xs text-slate-500" data-i18n="sec10Desc">تصنيفات الملفات، المفضلات، والسجل السريع.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Documents -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="font-bold text-slate-900 text-lg" data-i18n="recentTitle">ملفاتك الأخيرة</h4>
+                    <span class="text-xs text-green-600 font-semibold cursor-pointer hover:underline" data-i18n="viewAll">عرض الكل</span>
+                </div>
+                <div class="space-y-3" id="recentFilesList">
+                    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl hover:bg-slate-100 transition">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-sm text-slate-800" data-i18n="sampleDocName">تقرير_العمل_السنوي_2024.pdf</h5>
+                                <p class="text-xs text-slate-400" data-i18n="recentMeta">12 صفحة · 4.2 ميجابايت · تم فتحه مؤخراً</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openSection('viewer')" class="px-3 py-1.5 bg-green-50 text-green-700 hover:bg-green-100 text-xs font-bold rounded-xl transition" data-i18n="btnView">عرض</button>
+                            <button onclick="openSection('editor')" class="px-3 py-1.5 bg-slate-200 text-slate-700 hover:bg-slate-300 text-xs font-bold rounded-xl transition" data-i18n="btnEdit">تحرير</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DYNAMIC SECTION WORKSPACE -->
+        <div id="tab-section-workspace" class="hidden space-y-6">
+            <button onclick="switchTab('home')" class="flex items-center gap-2 text-sm font-bold text-green-600 hover:text-green-700 bg-green-50 px-4 py-2 rounded-xl w-fit transition">
+                <i class="fa-solid fa-arrow-right rtl:rotate-180"></i>
+                <span data-i18n="backHome">العودة للرئيسية</span>
+            </button>
+
+            <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-4 mb-6 pb-4 border-b border-slate-100">
+                    <div id="activeSectionIcon" class="w-14 h-14 rounded-2xl bg-green-100 text-green-600 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <h3 id="activeSectionTitle" class="text-2xl font-extrabold text-slate-900">عنوان القسم</h3>
+                        <p id="activeSectionDesc" class="text-sm text-slate-500">وصف القسم والعمليات المدعومة هنا</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Section Sandbox -->
+                <div id="sectionSandboxContent" class="space-y-6">
+                    <!-- Dynamic content loaded via JS -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Hidden File Input for uploading -->
+    <input type="file" id="mainFileInput" class="hidden" accept=".pdf,.doc,.docx,.png,.jpg">
+
+    <!-- Footer Navigation -->
+    <footer class="bg-white border-t border-slate-200 py-3 mt-auto">
+        <div class="max-w-md mx-auto flex justify-around text-slate-500 text-xs font-semibold">
+            <button onclick="switchTab('home')" class="flex flex-col items-center gap-1 text-green-600">
+                <i class="fa-solid fa-house text-base"></i>
+                <span data-i18n="navHome">الرئيسية</span>
+            </button>
+            <button onclick="openSection('manager')" class="flex flex-col items-center gap-1 hover:text-green-600 transition">
+                <i class="fa-solid fa-folder text-base"></i>
+                <span data-i18n="navFiles">ملفاتي</span>
+            </button>
+            <button onclick="openSection('editor')" class="flex flex-col items-center gap-1 hover:text-green-600 transition">
+                <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
+                <span data-i18n="navTools">الأدوات</span>
+            </button>
+            <button onclick="alertPro()" class="flex flex-col items-center gap-1 hover:text-green-600 transition">
+                <i class="fa-solid fa-gear text-base"></i>
+                <span data-i18n="navSettings">الإعدادات</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- JavaScript Engine -->
+    <script>
+        const translations = {
+            ar: {
+                subtitle: "مساحة عمل المستندات المتكاملة",
+                searchPlaceholder: "ابحث عن مستند أو أداة...",
+                heroBadge: "الجيل القادم من إدارة المستندات",
+                heroTitle: "اقرأ، حرّر، حوّل، ووقّع مستنداتك باحترافية تامة",
+                heroSubtitle: "مجموعة أداوت متكاملة تعمل محلياً وبأعلى معايير الأمان لحماية ملفاتك وضمان جودتها المطلقة.",
+                openFileBtn: "فتح ملف PDF",
+                scanBtn: "مسح ضوئي OCR",
+                sectionsTitle: "الأقسام العشرة الاحترافية",
+                activeEngines: "محركات نشطة",
+                sec1Title: "1. قارئ PDF احترافي",
+                sec1Desc: "عرض مستقر وسريع للصفحات والتكبير والتنقل.",
+                sec2Title: "2. محرر PDF الحقيقي",
+                sec2Desc: "تعديل النصوص والكائنات وإضافة التعليقات.",
+                sec3Title: "3. إدارة الصفحات",
+                sec3Desc: "دمج، تقسيم، ترتيب، وحذف وتدوير الصفحات.",
+                sec4Title: "4. التحويل بين الصيغ",
+                sec4Desc: "Word, Excel, Images, PPT بكل دقة.",
+                sec5Title: "5. الضغط والتحسين",
+                sec5Desc: "تقليل الحجم مع الحفاظ التام على جودة العرض.",
+                sec6Title: "6. الماسح الضوئي OCR",
+                sec6Desc: "استخراج النصوص العربية والإنجليزية من الصور.",
+                sec7Title: "7. التوقيع والنماذج",
+                sec7Desc: "توقيع رقمي متقدم وتعبئة النماذج بسهولة.",
+                sec8Title: "8. الأمان والخصوصية",
+                sec8Desc: "تشفير قوي بكلمة مرور وإزالة البيانات الحساسة.",
+                sec9Title: "9. الذكاء الاصطناعي",
+                sec9Desc: "تلخيص المستندات، الترجمة الفورية، وسؤال وجواب.",
+                sec10Title: "10. إدارة المستندات",
+                sec10Desc: "تصنيفات الملفات، المفضلات، والسجل السريع.",
+                recentTitle: "ملفاتك الأخيرة",
+                viewAll: "عرض الكل",
+                sampleDocName: "تقرير_العمل_السنوي_2024.pdf",
+                recentMeta: "12 صفحة · 4.2 ميجابايت · تم فتحه مؤخراً",
+                btnView: "عرض",
+                btnEdit: "تحرير",
+                backHome: "العودة للرئيسية",
+                navHome: "الرئيسية",
+                navFiles: "ملفاتي",
+                navTools: "الأدوات",
+                navSettings: "الإعدادات",
+                proAlert: "GREEN PDF Pro v2.5 - جميع الحقوق محفوظة",
+                s1Title: "1. قارئ PDF احترافي",
+                s1Desc: "عرض مستقر عالي الأداء مع تكبير، تصغير، وتنقل سريع بين الصفحات.",
+                s1Active: "معاينة المستند النشط",
+                s1Pages: "الصفحة 1 من 12 · تكبير 100%",
+                s1ZoomIn: "تكبير",
+                s1ZoomOut: "تصغير",
+                s1MsgZoom: "تم التكبير",
+                s1MsgZoomOut: "تم التصغير",
+                s2Title: "2. محرر PDF الحقيقي",
+                s2Desc: "تعديل النصوص مباشرة، إزالة الكائنات، وإضافة الختم والتوقيعات.",
+                s2Info: "محرك التحرير الحقيقي نشط. انقر على النص للتعديل الفوري.",
+                s2Save: "حفظ التغييرات",
+                s2MsgSave: "تم حفظ التعديلات بنجاح!",
+                s2Text: "تقرير أداء الشركة للربع الثالث 2024. تم تحقيق نمو بنسبة 35% في إجمالي العمليات المستهدفة ضمن خطة التحول الرقمي.",
+                s3Title: "3. إدارة الصفحات والمستندات",
+                s3Desc: "دمج، تقسيم، تدوير، وإعادة ترتيب صفحات المستند بسحب وإفلات سلس.",
+                s3Page: "صفحة",
+                s3RotateDel: "تدوير / حذف",
+                s3AddPage: "إضافة صفحة",
+                s3MsgAdd: "تمت إضافة صفحة جديدة",
+                s4Title: "4. التحويل بين الصيغ الذكية",
+                s4Desc: "تحويل عالي الدقة بين PDF و Word, Excel, PowerPoint والصور.",
+                s4Word: "تحويل إلى Word",
+                s4WordDesc: "الحفاظ على التنسيق والجداول بنسبة 99%",
+                s4Excel: "تحويل إلى Excel",
+                s4ExcelDesc: "استخراج الجداول بدقة تامة",
+                s4Img: "تحويل إلى JPG / PNG",
+                s4ImgDesc: "صور عالية الدقة لكل صفحة",
+                s4MsgWord: "جارٍ التحويل إلى Word...",
+                s4MsgExcel: "جارٍ التحويل إلى Excel...",
+                s4MsgImg: "جارٍ التحويل إلى صور...",
+                s5Title: "5. الضغط وتحسين الجودة",
+                s5Desc: "تقليص حجم ملفات PDF بنسبة تصل إلى 80% دون التأثير على وضوح النصوص.",
+                s5Choose: "اختر مستوى الضغط المطلوب",
+                s5Light: "ضغط خفيف",
+                s5Rec: "ضغط موصى به",
+                s5Max: "ضغط أقصى",
+                s5Btn: "بدء عملية الضغط الآن",
+                s5Msg: "تم ضغط المستند بنجاح من 12MB إلى 2.4MB!",
+                s6Title: "6. الماسح الضوئي OCR",
+                s6Desc: "استخراج النصوص العربية والإنجليزية بدقة مذهلة من الصور المستندة والمستندات الممسوحة.",
+                s6Drop: "اسحب الصورة هنا أو اضغط للاختيار",
+                s6Sub: "يدعم العربية والإنجليزية بذكاء اصطناعي محلي",
+                s6Btn: "استخراج النصوص الآن (OCR)",
+                s6Msg: "تم استخراج النصوص بنجاح ونسخها للحافظة!",
+                s7Title: "7. التوقيع والنماذج الرقمية",
+                s7Desc: "أضف توقيعك بخط اليد أو التوقيع الرقمي المعتمد وقم بتعبئة النماذج الرسمية.",
+                s7Draw: "ارسم توقيعك هنا بالماوس أو الإصبع",
+                s7Clear: "مسح",
+                s7Btn: "اعتماد وإرفاق التوقيع",
+                s7MsgClear: "تم مسح التوقيع",
+                s7MsgAttach: "تم إرفاق التوقيع بالمستند بنجاح!",
+                s8Title: "8. الأمان والخصوصية والتشفير",
+                s8Desc: "تشفير المستندات بكلمة مرور قوية، إزالة البيانات الوصفية، وتنقيح المعلومات الحساسة.",
+                s8Label: "كلمة مرور التشفير (AES-256)",
+                s8Placeholder: "أدخل كلمة المرور السرية",
+                s8Btn: "تشفير المستند وتأمينه",
+                s8Msg: "تم تشفير المستند بنجاح وبأعلى معايير الأمان!",
+                s9Title: "9. مساعد الذكاء الاصطناعي",
+                s9Desc: "تلخيص المستندات الطويلة في ثوانٍ، الترجمة الفورية، والإجابة على أي استفسار.",
+                s9SummaryTitle: "تلخيص ذكي للمستند",
+                s9SummaryText: "هذا المستند يتناول خطط العمل السنوية لعام 2024، مع التركيز على تطوير البنية التحتية وزيادة كفاءة الأقسام التشغيلية بنسبة 40%.",
+                s9Placeholder: "اسأل الذكاء الاصطناعي أي سؤال حول المستند...",
+                s9Send: "إرسال",
+                s9Msg: "جاري تحليل السؤال...",
+                s10Title: "10. إدارة المستندات والسجل",
+                s10Desc: "تنظيم الملفات في تصنيفات مخصصة، المفضلة، وسجل الاستخدام السريع.",
+                s10Cat1: "مستندات العمل الرسمية",
+                s10Files1: "8 ملفات",
+                s10Cat2: "العقود والاتفاقيات",
+                s10Files2: "4 ملفات"
+            },
+            en: {
+                subtitle: "The Complete Document Workspace",
+                searchPlaceholder: "Search for a document or tool...",
+                heroBadge: "Next-Gen Document Management",
+                heroTitle: "Read, Edit, Convert, and Sign your documents professionally",
+                heroSubtitle: "Integrated local tools with the highest security standards to protect your files.",
+                openFileBtn: "Open PDF File",
+                scanBtn: "OCR Scanner",
+                sectionsTitle: "Ten Professional Sections",
+                activeEngines: "Active Engines",
+                sec1Title: "1. Professional PDF Reader",
+                sec1Desc: "Stable and fast rendering with zoom and smooth navigation.",
+                sec2Title: "2. True PDF Editor",
+                sec2Desc: "Edit text directly, manage objects, and add annotations.",
+                sec3Title: "3. Page Management",
+                sec3Desc: "Merge, split, reorder, delete, and rotate pages.",
+                sec4Title: "4. Smart Conversion",
+                sec4Desc: "Convert accurately between Word, Excel, Images, and PPT.",
+                sec5Title: "5. Compression & Quality",
+                sec5Desc: "Reduce size while maintaining absolute visual quality.",
+                sec6Title: "6. OCR Scanner",
+                sec6Desc: "Extract Arabic and English text from images instantly.",
+                sec7Title: "7. Signatures & Forms",
+                sec7Desc: "Advanced digital signing and form filling.",
+                sec8Title: "8. Security & Privacy",
+                sec8Desc: "Strong password encryption and data redaction.",
+                sec9Title: "9. AI Assistant",
+                sec9Desc: "Summarize documents, instant translation, and Q&A.",
+                sec10Title: "10. Document Manager",
+                sec10Desc: "Categories, favorites, and quick history access.",
+                recentTitle: "Recent Documents",
+                viewAll: "View All",
+                sampleDocName: "Annual_Work_Report_2024.pdf",
+                recentMeta: "12 pages · 4.2 MB · Opened recently",
+                btnView: "View",
+                btnEdit: "Edit",
+                backHome: "Back to Home",
+                navHome: "Home",
+                navFiles: "Files",
+                navTools: "Tools",
+                navSettings: "Settings",
+                proAlert: "GREEN PDF Pro v2.5 - All rights reserved",
+                s1Title: "1. Professional PDF Reader",
+                s1Desc: "High-performance stable viewing with zoom and fast navigation.",
+                s1Active: "Active Document Preview",
+                s1Pages: "Page 1 of 12 · 100% Zoom",
+                s1ZoomIn: "Zoom In",
+                s1ZoomOut: "Zoom Out",
+                s1MsgZoom: "Zoomed in",
+                s1MsgZoomOut: "Zoomed out",
+                s2Title: "2. True PDF Editor",
+                s2Desc: "Edit text directly, remove objects, and add stamps & signatures.",
+                s2Info: "True Editor Engine active. Click text to edit instantly.",
+                s2Save: "Save Changes",
+                s2MsgSave: "Changes saved successfully!",
+                s2Text: "Company Q3 2024 Performance Report. Achieved 35% growth in target operations as part of the digital transformation plan.",
+                s3Title: "3. Page & Document Management",
+                s3Desc: "Merge, split, rotate, and reorder document pages with smooth drag & drop.",
+                s3Page: "Page",
+                s3RotateDel: "Rotate / Delete",
+                s3AddPage: "Add Page",
+                s3MsgAdd: "New page added successfully",
+                s4Title: "4. Smart Format Conversion",
+                s4Desc: "High-accuracy conversion between PDF and Word, Excel, PowerPoint & Images.",
+                s4Word: "Convert to Word",
+                s4WordDesc: "Preserve formatting and tables with 99% accuracy",
+                s4Excel: "Convert to Excel",
+                s4ExcelDesc: "Extract tables with absolute precision",
+                s4Img: "Convert to JPG / PNG",
+                s4ImgDesc: "High-resolution images for every page",
+                s4MsgWord: "Converting to Word...",
+                s4MsgExcel: "Converting to Excel...",
+                s4MsgImg: "Converting to Images...",
+                s5Title: "5. Compression & Optimization",
+                s5Desc: "Reduce PDF file size up to 80% without losing text clarity.",
+                s5Choose: "Choose desired compression level",
+                s5Light: "Light Compression",
+                s5Rec: "Recommended",
+                s5Max: "Maximum Compression",
+                s5Btn: "Start Compression Now",
+                s5Msg: "Document successfully compressed from 12MB to 2.4MB!",
+                s6Title: "6. OCR Scanner",
+                s6Desc: "Extract text from scanned images and documents with incredible accuracy.",
+                s6Drop: "Drop image here or click to browse",
+                s6Sub: "Supports local AI text recognition",
+                s6Btn: "Extract Text Now (OCR)",
+                s6Msg: "Text successfully extracted and copied to clipboard!",
+                s7Title: "7. Digital Signatures & Forms",
+                s7Desc: "Add your handwritten or certified digital signature and fill official forms.",
+                s7Draw: "Draw your signature here with mouse or finger",
+                s7Clear: "Clear",
+                s7Btn: "Approve & Attach Signature",
+                s7MsgClear: "Signature cleared",
+                s7MsgAttach: "Signature attached to document successfully!",
+                s8Title: "8. Security, Privacy & Encryption",
+                s8Desc: "Encrypt documents with strong passwords, remove metadata, and redact sensitive info.",
+                s8Label: "Encryption Password (AES-256)",
+                s8Placeholder: "Enter secret password",
+                s8Btn: "Encrypt & Secure Document",
+                s8Msg: "Document encrypted successfully with top security standards!",
+                s9Title: "9. AI Assistant",
+                s9Desc: "Summarize long documents in seconds, instant translation, and ask any question.",
+                s9SummaryTitle: "Smart Document Summary",
+                s9SummaryText: "This document covers annual work plans for 2024, focusing on infrastructure development and increasing operational efficiency by 40%.",
+                s9Placeholder: "Ask AI any question about the document...",
+                s9Send: "Send",
+                s9Msg: "Analyzing question...",
+                s10Title: "10. Document Manager & History",
+                s10Desc: "Organize files into custom categories, favorites, and quick history access.",
+                s10Cat1: "Official Work Documents",
+                s10Files1: "8 files",
+                s10Cat2: "Contracts & Agreements",
+                s10Files2: "4 files"
+            },
+            zh: {
+                subtitle: "完整的文档工作区",
+                searchPlaceholder: "搜索文档或工具...",
+                heroBadge: "下一代文档管理",
+                heroTitle: "专业阅读、编辑、转换和签署您的文档",
+                heroSubtitle: "本地运行的集成工具，具备最高安全标准以保护您的文件。",
+                openFileBtn: "打开 PDF 文件",
+                scanBtn: "OCR 扫描仪",
+                sectionsTitle: "十个专业板块",
+                activeEngines: "活动引擎",
+                sec1Title: "1. 专业 PDF 阅读器",
+                sec1Desc: "稳定快速的渲染，支持缩放和平滑导航。",
+                sec2Title: "2. 真实 PDF 编辑器",
+                sec2Desc: "直接编辑文本、管理对象并添加注释。",
+                sec3Title: "3. 页面管理",
+                sec3Desc: "合并、拆分、重新排序、删除和旋转页面。",
+                sec4Title: "4. 智能转换",
+                sec4Desc: "在 Word、Excel、图像和 PPT 之间精确转换。",
+                sec5Title: "5. 压缩与优化",
+                sec5Desc: "减小文件大小，同时保持绝对的视觉质量。",
+                sec6Title: "6. OCR 扫描仪",
+                sec6Desc: "从图像中即时提取文本。",
+                sec7Title: "7. 签名与表单",
+                sec7Desc: "高级数字签名和表单填写。",
+                sec8Title: "8. 安全与隐私",
+                sec8Desc: "强大的密码加密和敏感数据净化。",
+                sec9Title: "9. AI 助手",
+                sec9Desc: "文档摘要、即时翻译和问答。",
+                sec10Title: "10. 文档管理器",
+                sec10Desc: "分类、收藏夹和快速历史记录。",
+                recentTitle: "最近的文档",
+                viewAll: "查看全部",
+                sampleDocName: "2024年度工作报告.pdf",
+                recentMeta: "12 页 · 4.2 MB · 最近打开",
+                btnView: "查看",
+                btnEdit: "编辑",
+                backHome: "返回首页",
+                navHome: "首页",
+                navFiles: "文件",
+                navTools: "工具",
+                navSettings: "设置",
+                proAlert: "GREEN PDF Pro v2.5 - 版权所有",
+                s1Title: "1. 专业 PDF 阅读器",
+                s1Desc: "高性能稳定浏览，支持缩放和快速导航。",
+                s1Active: "活动文档预览",
+                s1Pages: "第 1 页，共 12 页 · 100% 缩放",
+                s1ZoomIn: "放大",
+                s1ZoomOut: "缩小",
+                s1MsgZoom: "已放大",
+                s1MsgZoomOut: "已缩小",
+                s2Title: "2. 真实 PDF 编辑器",
+                s2Desc: "直接编辑文本、删除对象并添加图章和签名。",
+                s2Info: "真实编辑器引擎已激活。点击文本即可立即编辑。",
+                s2Save: "保存更改",
+                s2MsgSave: "更改保存成功！",
+                s2Text: "公司 2024 年第三季度业绩报告。作为数字化转型计划的一部分，目标业务实现了 35% 的增长。",
+                s3Title: "3. 页面与文档管理",
+                s3Desc: "合并、拆分、旋转和重新排序文档页面。",
+                s3Page: "页面",
+                s3RotateDel: "旋转 / 删除",
+                s3AddPage: "添加页面",
+                s3MsgAdd: "新页面添加成功",
+                s4Title: "4. 智能格式转换",
+                s4Desc: "在 PDF 与 Word、Excel、PPT 和图像之间进行高精度转换。",
+                s4Word: "转换为 Word",
+                s4WordDesc: "保持 99% 的格式和表格准确性",
+                s4Excel: "转换为 Excel",
+                s4ExcelDesc: "高精度提取表格数据",
+                s4Img: "转换为 JPG / PNG",
+                s4ImgDesc: "每页的高分辨率图像",
+                s4MsgWord: "正在转换为 Word...",
+                s4MsgExcel: "正在转换为 Excel...",
+                s4MsgImg: "正在转换为图像...",
+                s5Title: "5. 压缩与优化",
+                s5Desc: "在不损失文字清晰度的前提下，将 PDF 文件大小减小高达 80%。",
+                s5Choose: "选择所需的压缩级别",
+                s5Light: "轻度压缩",
+                s5Rec: "推荐压缩",
+                s5Max: "最大压缩",
+                s5Btn: "立即开始压缩",
+                s5Msg: "文档成功从 12MB 压缩至 2.4MB！",
+                s6Title: "6. OCR 扫描仪",
+                s6Desc: "以惊人的准确度从扫描图像和文档中提取文本。",
+                s6Drop: "将图片拖放到此处或点击浏览",
+                s6Sub: "支持本地 AI 文本识别",
+                s6Btn: "立即提取文本 (OCR)",
+                s6Msg: "文本已成功提取并复制到剪贴板！",
+                s7Title: "7. 数字签名与表单",
+                s7Desc: "添加手写或认证的数字签名，并填写官方表单。",
+                s7Draw: "在此处使用鼠标或手指绘制签名",
+                s7Clear: "清除",
+                s7Btn: "批准并附加签名",
+                s7MsgClear: "签名已清除",
+                s7MsgAttach: "签名已成功附加到文档！",
+                s8Title: "8. 安全、隐私与加密",
+                s8Desc: "使用强密码加密文档，移除元数据并净化敏感信息。",
+                s8Label: "加密密码 (AES-256)",
+                s8Placeholder: "输入机密密码",
+                s8Btn: "加密并保护文档",
+                s8Msg: "文档加密成功，符合最高安全标准！",
+                s9Title: "9. AI 助手",
+                s9Desc: "几秒钟内总结长篇文档、即时翻译并回答任何问题。",
+                s9SummaryTitle: "智能文档摘要",
+                s9SummaryText: "本文档涵盖 2024 年年度工作计划，重点是基础设施建设和将运营效率提高 40%。",
+                s9Placeholder: "向 AI 询问有关文档的任何问题...",
+                s9Send: "发送",
+                s9Msg: "正在分析问题...",
+                s10Title: "10. 文档管理器与历史记录",
+                s10Desc: "将文件组织到自定义类别、收藏夹和快速历史记录中。",
+                s10Cat1: "官方工作文档",
+                s10Files1: "8 个文件",
+                s10Cat2: "合同与协议",
+                s10Files2: "4 个文件"
+            },
+            fr: {
+                subtitle: "L'Espace Documentaire Complet",
+                searchPlaceholder: "Rechercher un document ou un outil...",
+                heroBadge: "Gestion de documents nouvelle génération",
+                heroTitle: "Lisez, éditez, convertissez et signez vos documents",
+                heroSubtitle: "Outils locaux intégrés avec les normes de sécurité les plus élevées.",
+                openFileBtn: "Ouvrir un PDF",
+                scanBtn: "Scanner OCR",
+                sectionsTitle: "Dix Sections Professionnelles",
+                activeEngines: "Moteurs actifs",
+                sec1Title: "1. Lecteur PDF Professionnel",
+                sec1Desc: "Affichage stable et rapide avec zoom et navigation fluide.",
+                sec2Title: "2. Éditeur PDF Réel",
+                sec2Desc: "Modifiez le texte directement et ajoutez des annotations.",
+                sec3Title: "3. Gestion des Pages",
+                sec3Desc: "Fusionner, diviser, réordonner et pivoter les pages.",
+                sec4Title: "4. Conversion Intelligente",
+                sec4Desc: "Convertissez entre Word, Excel, Images et PPT avec précision.",
+                sec5Title: "5. Compression & Qualité",
+                sec5Desc: "Réduisez la taille tout en préservant la qualité visuelle.",
+                sec6Title: "6. Scanner OCR",
+                sec6Desc: "Extrayez le texte des images instantanément.",
+                sec7Title: "7. Signatures & Formulaires",
+                sec7Desc: "Signature numérique avancée et remplissage de formulaires.",
+                sec8Title: "8. Sécurité & Confidentialité",
+                sec8Desc: "Chiffrement fort par mot de passe et expurgation des données.",
+                sec9Title: "9. Assistant IA",
+                sec9Desc: "Résumé de documents, traduction instantanée et questions/réponses.",
+                sec10Title: "10. Gestionnaire de Documents",
+                sec10Desc: "Catégories, favoris et historique rapide.",
+                recentTitle: "Documents récents",
+                viewAll: "Voir tout",
+                sampleDocName: "Rapport_Annuel_2024.pdf",
+                recentMeta: "12 pages · 4,2 Mo · Ouvert récemment",
+                btnView: "Voir",
+                btnEdit: "Éditer",
+                backHome: "Retour à l'accueil",
+                navHome: "Accueil",
+                navFiles: "Fichiers",
+                navTools: "Outils",
+                navSettings: "Paramètres",
+                proAlert: "GREEN PDF Pro v2.5 - Tous droits réservés",
+                s1Title: "1. Lecteur PDF Professionnel",
+                s1Desc: "Affichage stable haute performance avec zoom et navigation rapide.",
+                s1Active: "Aperçu du document actif",
+                s1Pages: "Page 1 sur 12 · Zoom 100%",
+                s1ZoomIn: "Zoom avant",
+                s1ZoomOut: "Zoom arrière",
+                s1MsgZoom: "Zoom avant effectué",
+                s1MsgZoomOut: "Zoom arrière effectué",
+                s2Title: "2. Éditeur PDF Réel",
+                s2Desc: "Modifiez le texte directement, supprimez des objets et ajoutez des signatures.",
+                s2Info: "Moteur d'édition actif. Cliquez sur le texte pour modifier.",
+                s2Save: "Enregistrer",
+                s2MsgSave: "Modifications enregistrées avec succès !",
+                s2Text: "Rapport de performance T3 2024. Croissance de 35% atteinte dans le cadre de la transformation numérique.",
+                s3Title: "3. Gestion des Pages",
+                s3Desc: "Fusionner, diviser, pivoter et réordonner les pages facilement.",
+                s3Page: "Page",
+                s3RotateDel: "Pivoter / Supprimer",
+                s3AddPage: "Ajouter une page",
+                s3MsgAdd: "Nouvelle page ajoutée",
+                s4Title: "4. Conversion Intelligente",
+                s4Desc: "Conversion haute précision entre PDF et Word, Excel, PPT et Images.",
+                s4Word: "Convertir en Word",
+                s4WordDesc: "Préserve la mise en forme et les tableaux à 99%",
+                s4Excel: "Convertir en Excel",
+                s4ExcelDesc: "Extraction de tableaux avec précision",
+                s4Img: "Convertir en JPG / PNG",
+                s4ImgDesc: "Images haute résolution pour chaque page",
+                s4MsgWord: "Conversion en Word en cours...",
+                s4MsgExcel: "Conversion en Excel en cours...",
+                s4MsgImg: "Conversion en Images en cours...",
+                s5Title: "5. Compression & Optimisation",
+                s5Desc: "Réduisez la taille du PDF jusqu'à 80% sans perte de qualité.",
+                s5Choose: "Choisissez le niveau de compression",
+                s5Light: "Compression légère",
+                s5Rec: "Recommandé",
+                s5Max: "Compression maximale",
+                s5Btn: "Démarrer la compression",
+                s5Msg: "Document compressé avec succès de 12Mo à 2.4Mo !",
+                s6Title: "6. Scanner OCR",
+                s6Desc: "Extrayez du texte avec une précision incroyable à partir d'images.",
+                s6Drop: "Glissez l'image ici ou cliquez pour parcourir",
+                s6Sub: "Prend en charge la reconnaissance de texte IA locale",
+                s6Btn: "Extraire le texte (OCR)",
+                s6Msg: "Texte extrait et copié dans le presse-papiers !",
+                s7Title: "7. Signatures & Formulaires",
+                s7Desc: "Ajoutez votre signature manuscrite ou numérique et remplissez les formulaires.",
+                s7Draw: "Dessinez votre signature ici",
+                s7Clear: "Effacer",
+                s7Btn: "Approuver et joindre",
+                s7MsgClear: "Signature effacée",
+                s7MsgAttach: "Signature jointe avec succès !",
+                s8Title: "8. Sécurité & Confidentialité",
+                s8Desc: "Chiffrez vos documents avec un mot de protocole fort.",
+                s8Label: "Mot de passe de chiffrement (AES-256)",
+                s8Placeholder: "Entrez le mot de passe secret",
+                s8Btn: "Chiffrer et sécuriser",
+                s8Msg: "Document chiffré avec succès selon les normes de sécurité !",
+                s9Title: "9. Assistant IA",
+                s9Desc: "Résumez de longs documents en quelques secondes.",
+                s9SummaryTitle: "Résumé intelligent du document",
+                s9SummaryText: "Ce document couvre les plans de travail annuels 2024, axés sur l'infrastructure et l'efficacité.",
+                s9Placeholder: "Posez une question à l'IA sur le document...",
+                s9Send: "Envoyer",
+                s9Msg: "Analyse de la question...",
+                s10Title: "10. Gestionnaire de Documents",
+                s10Desc: "Organisez vos fichiers dans des catégories personnalisées.",
+                s10Cat1: "Documents de travail officiels",
+                s10Files1: "8 fichiers",
+                s10Cat2: "Contrats et accords",
+                s10Files2: "4 fichiers"
+            },
+            es: {
+                subtitle: "El Espacio de Trabajo Documental",
+                searchPlaceholder: "Buscar un documento o herramienta...",
+                heroBadge: "Gestión documental de nueva generación",
+                heroTitle: "Lee, edita, convierte y firma tus documentos profesionalmente",
+                heroSubtitle: "Herramientas locales integradas con altos estándares de seguridad.",
+                openFileBtn: "Abrir PDF",
+                scanBtn: "Escáner OCR",
+                sectionsTitle: "Diez Secciones Profesionales",
+                activeEngines: "Motores activos",
+                sec1Title: "1. Lector PDF Profesional",
+                sec1Desc: "Visualización estable y rápida con zoom y navegación fluida.",
+                sec2Title: "2. Editor PDF Real",
+                sec2Desc: "Edita texto directamente y añade anotaciones.",
+                sec3Title: "3. Gestión de Páginas",
+                sec3Desc: "Fusiona, divide, reordena y gira páginas.",
+                sec4Title: "4. Conversión Inteligente",
+                sec4Desc: "Convierte con precisión entre Word, Excel, Imágenes y PPT.",
+                sec5Title: "5. Compresión y Calidad",
+                sec5Desc: "Reduce el tamaño manteniendo la calidad visual absoluta.",
+                sec6Title: "6. Escáner OCR",
+                sec6Desc: "Extrae texto de imágenes instantáneamente.",
+                sec7Title: "7. Firmas y Formularios",
+                sec7Desc: "Firma digital avanzada y relleno de formularios.",
+                sec8Title: "8. Seguridad y Privacidad",
+                sec8Desc: "Cifrado fuerte con contraseña y purga de datos.",
+                sec9Title: "9. Asistente IA",
+                sec9Desc: "Resumen de documentos, traducción instantánea y preguntas/respuestas.",
+                sec10Title: "10. Gestor de Documentos",
+                sec10Desc: "Categorías, favoritos e historial rápido.",
+                recentTitle: "Documentos recientes",
+                viewAll: "Ver todo",
+                sampleDocName: "Informe_Anual_2024.pdf",
+                recentMeta: "12 páginas · 4.2 MB · Abierto recientemente",
+                btnView: "Ver",
+                btnEdit: "Editar",
+                backHome: "Volver al inicio",
+                navHome: "Inicio",
+                navFiles: "Archivos",
+                navTools: "Herramientas",
+                navSettings: "Ajustes",
+                proAlert: "GREEN PDF Pro v2.5 - Todos los derechos reservados",
+                s1Title: "1. Lector PDF Profesional",
+                s1Desc: "Visualización estable de alto rendimiento con zoom y navegación rápida.",
+                s1Active: "Vista previa del documento activo",
+                s1Pages: "Página 1 de 12 · Zoom 100%",
+                s1ZoomIn: "Acercar",
+                s1ZoomOut: "Alejar",
+                s1MsgZoom: "Acercado",
+                s1MsgZoomOut: "Alejado",
+                s2Title: "2. Editor PDF Real",
+                s2Desc: "Edita texto directamente, elimina objetos y añade firmas.",
+                s2Info: "Motor de edición activo. Haz clic en el texto para editar.",
+                s2Save: "Guardar cambios",
+                s2MsgSave: "¡Cambios guardados con éxito!",
+                s2Text: "Informe de rendimiento Q3 2024. Crecimiento del 35% logrado en operaciones objetivo.",
+                s3Title: "3. Gestión de Páginas",
+                s3Desc: "Fusiona, divide, gira y reordena páginas fácilmente.",
+                s3Page: "Página",
+                s3RotateDel: "Girar / Eliminar",
+                s3AddPage: "Añadir página",
+                s3MsgAdd: "Nueva página añadida",
+                s4Title: "4. Conversión Inteligente",
+                s4Desc: "Conversión de alta precisión entre PDF y Word, Excel, PPT e Imágenes.",
+                s4Word: "Convertir a Word",
+                s4WordDesc: "Conserva formato y tablas con 99% de precisión",
+                s4Excel: "Convertir a Excel",
+                s4ExcelDesc: "Extracción de tablas con precisión",
+                s4Img: "Convertir a JPG / PNG",
+                s4ImgDesc: "Imágenes de alta resolución para cada página",
+                s4MsgWord: "Convirtiendo a Word...",
+                s4MsgExcel: "Convirtiendo a Excel...",
+                s4MsgImg: "Convirtiendo a Imágenes...",
+                s5Title: "5. Compresión y Calidad",
+                s5Desc: "Reduce el tamaño del PDF hasta un 80% sin perder claridad.",
+                s5Choose: "Elige el nivel de compresión deseado",
+                s5Light: "Compresión ligera",
+                s5Rec: "Recomendado",
+                s5Max: "Compresión máxima",
+                s5Btn: "Iniciar compresión ahora",
+                s5Msg: "¡Documento comprimido con éxito de 12MB a 2.4MB!",
+                s6Title: "6. Escáner OCR",
+                s6Desc: "Extrae texto con increíble precisión de imágenes y documentos.",
+                s6Drop: "Suelta la imagen aquí o haz clic para explorar",
+                s6Sub: "Soporta reconocimiento de texto IA local",
+                s6Btn: "Extraer texto ahora (OCR)",
+                s6Msg: "¡Texto extraído y copiado al portapapeles!",
+                s7Title: "7. Firmas y Formularios",
+                s7Desc: "Añade tu firma manuscrita o digital y rellena formularios.",
+                s7Draw: "Dibuja tu firma aquí",
+                s7Clear: "Borrar",
+                s7Btn: "Aprobar y adjuntar firma",
+                s7MsgClear: "Firma borrada",
+                s7MsgAttach: "¡Firma adjuntada con éxito!",
+                s8Title: "8. Seguridad y Privacidad",
+                s8Desc: "Cifra documentos con contraseñas fuertes y elimina metadatos.",
+                s8Label: "Contraseña de cifrado (AES-256)",
+                s8Placeholder: "Introduce contraseña secreta",
+                s8Btn: "Cifrar y asegurar documento",
+                s8Msg: "¡Documento cifrado con éxito bajo estrictos estándares de seguridad!",
+                s9Title: "9. Asistente IA",
+                s9Desc: "Resume documentos largos en segundos y responde cualquier pregunta.",
+                s9SummaryTitle: "Resumen inteligente del documento",
+                s9SummaryText: "Este documento cubre planes de trabajo anuales 2024, enfocados en infraestructura.",
+                s9Placeholder: "Pregunta a la IA cualquier duda sobre el documento...",
+                s9Send: "Enviar",
+                s9Msg: "Analizando pregunta...",
+                s10Title: "10. Gestor de Documentos",
+                s10Desc: "Organiza archivos en categorías personalizadas.",
+                s10Cat1: "Documentos de trabajo oficiales",
+                s10Files1: "8 archivos",
+                s10Cat2: "Contratos y acuerdos",
+                s10Files2: "4 archivos"
+            },
+            pt: {
+                subtitle: "O Espaço de Trabalho de Documentos",
+                searchPlaceholder: "Pesquisar documento ou ferramenta...",
+                heroBadge: "Gerenciamento de Documentos Next-Gen",
+                heroTitle: "Leia, edite, converta e assine seus documentos profissionalmente",
+                heroSubtitle: "Ferramentas locais integradas com os mais altos padrões de segurança.",
+                openFileBtn: "Abrir PDF",
+                scanBtn: "Scanner OCR",
+                sectionsTitle: "Dez Seções Profissionais",
+                activeEngines: "Motores ativos",
+                sec1Title: "1. Leitor PDF Profissional",
+                sec1Desc: "Visualização estável e rápida com zoom e navegação fluida.",
+                sec2Title: "2. Editor PDF Real",
+                sec2Desc: "Edite texto diretamente e adicione anotações.",
+                sec3Title: "3. Gerenciamento de Páginas",
+                sec3Desc: "Mescle, divida, reordene e gire páginas.",
+                sec4Title: "4. Conversão Inteligente",
+                sec4Desc: "Converta com precisão entre Word, Excel, Imagens e PPT.",
+                sec5Title: "5. Compressão e Qualidade",
+                sec5Desc: "Reduza o tamanho mantendo a qualidade visual absoluta.",
+                sec6Title: "6. Scanner OCR",
+                sec6Desc: "Extraia texto de imagens instantaneamente.",
+                sec7Title: "7. Assinaturas e Formulários",
+                sec7Desc: "Assinatura digital avançada e preenchimento de formulários.",
+                sec8Title: "8. Segurança e Privacidade",
+                sec8Desc: "Criptografia forte por senha e purga de dados.",
+                sec9Title: "9. Assistente IA",
+                sec9Desc: "Resumo de documentos, tradução instantânea e perguntas/respostas.",
+                sec10Title: "10. Gerenciador de Documentos",
+                sec10Desc: "Categorias, favoritos e histórico rápido.",
+                recentTitle: "Documentos recentes",
+                viewAll: "Ver tudo",
+                sampleDocName: "Relatorio_Trabalho_2024.pdf",
+                recentMeta: "12 páginas · 4.2 MB · Aberto recentemente",
+                btnView: "Ver",
+                btnEdit: "Editar",
+                backHome: "Voltar ao início",
+                navHome: "Início",
+                navFiles: "Arquivos",
+                navTools: "Ferramentas",
+                navSettings: "Configurações",
+                proAlert: "GREEN PDF Pro v2.5 - Todos os direitos reservados",
+                s1Title: "1. Leitor PDF Profissional",
+                s1Desc: "Visualização estável de alto desempenho com zoom e navegação rápida.",
+                s1Active: "Visualização do documento ativo",
+                s1Pages: "Página 1 de 12 · Zoom 100%",
+                s1ZoomIn: "Ampliar",
+                s1ZoomOut: "Reduzir",
+                s1MsgZoom: "Ampliado",
+                s1MsgZoomOut: "Reduzido",
+                s2Title: "2. Editor PDF Real",
+                s2Desc: "Edite texto diretamente, remova objetos e adicione assinaturas.",
+                s2Info: "Motor de edição ativo. Clique no texto para editar instantaneamente.",
+                s2Save: "Salvar alterações",
+                s2MsgSave: "Alterações salvas com sucesso!",
+                s2Text: "Relatório de desempenho Q3 2024. Crescimento de 35% alcançado nas operações alvo.",
+                s3Title: "3. Gerenciamento de Páginas",
+                s3Desc: "Mescle, divida, gire e reordene páginas facilmente.",
+                s3Page: "Página",
+                s3RotateDel: "Girar / Excluir",
+                s3AddPage: "Adicionar página",
+                s3MsgAdd: "Nova página adicionada",
+                s4Title: "4. Conversão Inteligente",
+                s4Desc: "Conversão de alta precisão entre PDF e Word, Excel, PPT e Imagens.",
+                s4Word: "Converter para Word",
+                s4WordDesc: "Preserva formatação e tabelas com 99% de precisão",
+                s4Excel: "Converter para Excel",
+                s4ExcelDesc: "Extração de tabelas com precisão",
+                s4Img: "Converter para JPG / PNG",
+                s4ImgDesc: "Imagens de alta resolução para cada página",
+                s4MsgWord: "Convertendo para Word...",
+                s4MsgExcel: "Convertendo para Excel...",
+                s4MsgImg: "Convertendo para Imagens...",
+                s5Title: "5. Compressão e Qualidade",
+                s5Desc: "Reduza o tamanho do PDF em até 80% sem perder a clareza do texto.",
+                s5Choose: "Escolha o nível de compressão desejado",
+                s5Light: "Compressão leve",
+                s5Rec: "Recomendado",
+                s5Max: "Compressão máxima",
+                s5Btn: "Iniciar compressão agora",
+                s5Msg: "Documento comprimido com sucesso de 12MB para 2.4MB!",
+                s6Title: "6. Scanner OCR",
+                s6Desc: "Extraia texto com incrível precisão de imagens e documentos.",
+                s6Drop: "Solte a imagem aqui ou clique para procurar",
+                s6Sub: "Suporta reconhecimento de texto IA local",
+                s6Btn: "Extrair texto agora (OCR)",
+                s6Msg: "Texto extraído e copiado para a área de transferência!",
+                s7Title: "7. Assinaturas e Formulários",
+                s7Desc: "Adicione sua assinatura manuscrita ou digital e preencha formulários.",
+                s7Draw: "Desenhe sua assinatura aqui com o mouse ou dedo",
+                s7Clear: "Limpar",
+                s7Btn: "Aprobar e anexar assinatura",
+                s7MsgClear: "Assinatura limpa",
+                s7MsgAttach: "Assinatura anexada ao documento com sucesso!",
+                s8Title: "8. Segurança, Privacidade e Criptografia",
+                s8Desc: "Criptografe documentos com senhas fortes e remova metadados.",
+                s8Label: "Senha de Criptografia (AES-256)",
+                s8Placeholder: "Digite a senha secreta",
+                s8Btn: "Criptografar e proteger documento",
+                s8Msg: "Documento criptografado com sucesso sob os mais altos padrões de segurança!",
+                s9Title: "9. Assistente de IA",
+                s9Desc: "Resuma documentos longos em segundos e responda a qualquer pergunta.",
+                s9SummaryTitle: "Resumo inteligente do documento",
+                s9SummaryText: "Este documento aborda planos de trabalho anuais para 2024, focando na infraestrutura.",
+                s9Placeholder: "Pergunte à IA qualquer dúvida sobre o documento...",
+                s9Send: "Enviar",
+                s9Msg: "Analisando pergunta...",
+                s10Title: "10. Gerenciador de Documentos",
+                s10Desc: "Organize arquivos em categorias personalizadas e favoritos.",
+                s10Cat1: "Documentos de trabalho oficiais",
+                s10Files1: "8 arquivos",
+                s10Cat2: "Contratos e acordos",
+                s10Files2: "4 arquivos"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function changeLanguage(langCode, langName) {
+            currentLang = langCode;
+            document.getElementById('currentLangName').innerText = langName;
+            document.getElementById('langMenu').classList.add('hidden');
+            
+            const root = document.getElementById('htmlRoot');
+            if (langCode === 'ar') {
+                root.setAttribute('dir', 'rtl');
+                root.setAttribute('lang', 'ar');
+            } else {
+                root.setAttribute('dir', 'ltr');
+                root.setAttribute('lang', langCode);
+            }
+
+            const t = translations[langCode] || translations['ar'];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.innerText = t[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (t[key]) el.placeholder = t[key];
+            });
+
+            if (window.activeSectionKey) {
+                openSection(window.activeSectionKey);
+            }
+        }
+
+        function toggleLangMenu() {
+            const menu = document.getElementById('langMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        window.addEventListener('click', function(e) {
+            if (!e.target.closest('#langDropdownBtn') && !e.target.closest('#langMenu')) {
+                document.getElementById('langMenu').classList.add('hidden');
+            }
+        });
+
+        function switchTab(tabId) {
+            document.getElementById('tab-home').classList.add('hidden');
+            document.getElementById('tab-section-workspace').classList.add('hidden');
+
+            if (tabId === 'home') {
+                window.activeSectionKey = null;
+                document.getElementById('tab-home').classList.remove('hidden');
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            }
+        }
+
+        function alertPro() {
+            const t = translations[currentLang] || translations['ar'];
+            alert(t.proAlert);
+        }
+
+        function openSection(sectionKey) {
+            window.activeSectionKey = sectionKey;
+            const t = translations[currentLang] || translations['ar'];
+
+            const sectionsData = {
+                viewer: {
+                    title: t.s1Title,
+                    desc: t.s1Desc,
+                    icon: "fa-book-open",
+                    bg: "bg-green-100 text-green-600",
+                    html: `
+                        <div class="bg-slate-900 rounded-2xl p-6 text-white text-center space-y-4">
+                            <div class="h-96 bg-slate-800 rounded-xl flex flex-col items-center justify-center border border-slate-700 p-6">
+                                <i class="fa-solid fa-file-pdf text-5xl text-red-500 mb-3"></i>
+                                <h4 class="text-lg font-bold">${t.s1Active}</h4>
+                                <p class="text-xs text-slate-400 mb-4">${t.s1Pages}</p>
+                                <div class="flex gap-2">
+                                    <button onclick="alert('${t.s1MsgZoom}')" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-xl text-xs font-bold"><i class="fa-solid fa-magnifying-glass-plus"></i> ${t.s1ZoomIn}</button>
+                                    <button onclick="alert('${t.s1MsgZoomOut}')" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-xl text-xs font-bold"><i class="fa-solid fa-magnifying-glass-minus"></i> ${t.s1ZoomOut}</button>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                editor: {
+                    title: t.s2Title,
+                    desc: t.s2Desc,
+                    icon: "fa-pen-to-square",
+                    bg: "bg-blue-100 text-blue-600",
+                    html: `
+                        <div class="space-y-4">
+                            <div class="p-4 bg-blue-50 border border-blue-200 rounded-xl text-blue-800 text-sm flex items-center justify-between">
+                                <span><i class="fa-solid fa-info-circle ms-2"></i> ${t.s2Info}</span>
+                                <button onclick="alert('${t.s2MsgSave}')" class="px-4 py-2 bg-blue-600 text-white font-bold rounded-xl text-xs shadow">${t.s2Save}</button>
+                            </div>
+                            <textarea class="w-full h-48 p-4 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 focus:outline-none focus:border-blue-500 font-medium">${t.s2Text}</textarea>
+                        </div>
+                    `
+                },
+                pages: {
+                    title: t.s3Title,
+                    desc: t.s3Desc,
+                    icon: "fa-object-ungroup",
+                    bg: "bg-purple-100 text-purple-600",
+                    html: `
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="p-4 bg-slate-50 border-2 border-dashed border-purple-300 rounded-2xl text-center space-y-2">
+                                <div class="h-28 bg-white rounded-lg shadow-sm flex items-center justify-center font-bold text-slate-400">${t.s3Page} 1</div>
+                                <span class="text-xs font-bold text-purple-700">${t.s3RotateDel}</span>
+                            </div>
+                            <div class="p-4 bg-slate-50 border-2 border-dashed border-purple-300 rounded-2xl text-center space-y-2">
+                                <div class="h-28 bg-white rounded-lg shadow-sm flex items-center justify-center font-bold text-slate-400">${t.s3Page} 2</div>
+                                <span class="text-xs font-bold text-purple-700">${t.s3RotateDel}</span>
+                            </div>
+                            <div class="p-4 bg-slate-50 border-2 border-dashed border-purple-300 rounded-2xl text-center space-y-2">
+                                <div class="h-28 bg-white rounded-lg shadow-sm flex items-center justify-center font-bold text-slate-400">${t.s3Page} 3</div>
+                                <span class="text-xs font-bold text-purple-700">${t.s3RotateDel}</span>
+                            </div>
+                            <div onclick="alert('${t.s3MsgAdd}')" class="p-4 bg-purple-50 border-2 border-dashed border-purple-400 rounded-2xl text-center flex flex-col items-center justify-center cursor-pointer hover:bg-purple-100 transition">
+                                <i class="fa-solid fa-plus text-2xl text-purple-600 mb-2"></i>
+                                <span class="text-xs font-bold text-purple-700">${t.s3AddPage}</span>
+                            </div>
+                        </div>
+                    `
+                },
+                convert: {
+                    title: t.s4Title,
+                    desc: t.s4Desc,
+                    icon: "fa-right-left",
+                    bg: "bg-amber-100 text-amber-600",
+                    html: `
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div onclick="alert('${t.s4MsgWord}')" class="p-6 bg-slate-50 rounded-2xl border border-slate-200 hover:border-amber-500 cursor-pointer text-center space-y-3 transition">
+                                <i class="fa-solid fa-file-word text-4xl text-blue-600"></i>
+                                <h4 class="font-bold text-slate-800">${t.s4Word}</h4>
+                                <p class="text-xs text-slate-500">${t.s4WordDesc}</p>
+                            </div>
+                            <div onclick="alert('${t.s4MsgExcel}')" class="p-6 bg-slate-50 rounded-2xl border border-slate-200 hover:border-amber-500 cursor-pointer text-center space-y-3 transition">
+                                <i class="fa-solid fa-file-excel text-4xl text-green-600"></i>
+                                <h4 class="font-bold text-slate-800">${t.s4Excel}</h4>
+                                <p class="text-xs text-slate-500">${t.s4ExcelDesc}</p>
+                            </div>
+                            <div onclick="alert('${t.s4MsgImg}')" class="p-6 bg-slate-50 rounded-2xl border border-slate-200 hover:border-amber-500 cursor-pointer text-center space-y-3 transition">
+                                <i class="fa-solid fa-file-image text-4xl text-purple-600"></i>
+                                <h4 class="font-bold text-slate-800">${t.s4Img}</h4>
+                                <p class="text-xs text-slate-500">${t.s4ImgDesc}</p>
+                            </div>
+                        </div>
+                    `
+                },
+                compress: {
+                    title: t.s5Title,
+                    desc: t.s5Desc,
+                    icon: "fa-compress",
+                    bg: "bg-emerald-100 text-emerald-600",
+                    html: `
+                        <div class="text-center space-y-6 max-w-lg mx-auto p-6 bg-emerald-50/50 rounded-3xl border border-emerald-200">
+                            <i class="fa-solid fa-gauge-high text-5xl text-emerald-600"></i>
+                            <h4 class="font-bold text-slate-900 text-lg">${t.s5Choose}</h4>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button class="p-3 bg-white border border-emerald-300 rounded-xl text-xs font-bold text-emerald-800 hover:bg-emerald-600 hover:text-white transition">${t.s5Light}</button>
+                                <button class="p-3 bg-emerald-600 text-white rounded-xl text-xs font-bold shadow">${t.s5Rec}</button>
+                                <button class="p-3 bg-white border border-emerald-300 rounded-xl text-xs font-bold text-emerald-800 hover:bg-emerald-600 hover:text-white transition">${t.s5Max}</button>
+                            </div>
+                            <button onclick="alert('${t.s5Msg}')" class="w-full py-3 bg-emerald-600 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/30">${t.s5Btn}</button>
+                        </div>
+                    `
+                },
+                ocr: {
+                    title: t.s6Title,
+                    desc: t.s6Desc,
+                    icon: "fa-font",
+                    bg: "bg-indigo-100 text-indigo-600",
+                    html: `
+                        <div class="space-y-4">
+                            <div class="p-6 border-2 border-dashed border-indigo-300 rounded-2xl text-center bg-indigo-50/30 cursor-pointer">
+                                <i class="fa-solid fa-camera text-4xl text-indigo-600 mb-2"></i>
+                                <h4 class="font-bold text-slate-800">${t.s6Drop}</h4>
+                                <p class="text-xs text-slate-400">${t.s6Sub}</p>
+                            </div>
+                            <button onclick="alert('${t.s6Msg}')" class="w-full py-3 bg-indigo-600 text-white font-bold rounded-xl shadow">${t.s6Btn}</button>
+                        </div>
+                    `
+                },
+                sign: {
+                    title: t.s7Title,
+                    desc: t.s7Desc,
+                    icon: "fa-signature",
+                    bg: "bg-rose-100 text-rose-600",
+                    html: `
+                        <div class="space-y-4 max-w-lg mx-auto">
+                            <div class="h-40 bg-slate-50 border-2 border-slate-300 rounded-2xl flex items-center justify-center relative">
+                                <span class="text-slate-400 text-sm font-medium">${t.s7Draw}</span>
+                                <button onclick="alert('${t.s7MsgClear}')" class="absolute top-2 start-2 text-xs text-rose-600 font-bold px-2 py-1 bg-white rounded-lg shadow">${t.s7Clear}</button>
+                            </div>
+                            <button onclick="alert('${t.s7MsgAttach}')" class="w-full py-3 bg-rose-600 text-white font-bold rounded-xl shadow">${t.s7Btn}</button>
+                        </div>
+                    `
+                },
+                security: {
+                    title: t.s8Title,
+                    desc: t.s8Desc,
+                    icon: "fa-shield-halved",
+                    bg: "bg-cyan-100 text-cyan-600",
+                    html: `
+                        <div class="space-y-4 max-w-md mx-auto">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">${t.s8Label}</label>
+                                <input type="password" placeholder="${t.s8Placeholder}" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-cyan-500">
+                            </div>
+                            <button onclick="alert('${t.s8Msg}')" class="w-full py-3 bg-cyan-600 text-white font-bold rounded-xl shadow">${t.s8Btn}</button>
+                        </div>
+                    `
+                },
+                ai: {
+                    title: t.s9Title,
+                    desc: t.s9Desc,
+                    icon: "fa-robot",
+                    bg: "bg-violet-100 text-violet-600",
+                    html: `
+                        <div class="space-y-4">
+                            <div class="p-4 bg-violet-50 rounded-2xl border border-violet-200 space-y-2">
+                                <div class="flex items-center gap-2 text-violet-800 font-bold text-sm">
+                                    <i class="fa-solid fa-sparkles"></i>
+                                    <span>${t.s9SummaryTitle}</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">${t.s9SummaryText}</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <input type="text" placeholder="${t.s9Placeholder}" class="flex-1 p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-violet-500">
+                                <button onclick="alert('${t.s9Msg}')" class="px-6 py-3 bg-violet-600 text-white font-bold rounded-xl shadow">${t.s9Send}</button>
+                            </div>
+                        </div>
+                    `
+                },
+                manager: {
+                    title: t.s10Title,
+                    desc: t.s10Desc,
+                    icon: "fa-folder-tree",
+                    bg: "bg-teal-100 text-teal-600",
+                    html: `
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-folder text-teal-600 text-xl"></i>
+                                    <span class="font-bold text-slate-800">${t.s10Cat1}</span>
+                                </div>
+                                <span class="text-xs text-slate-400">${t.s10Files1}</span>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-folder text-teal-600 text-xl"></i>
+                                    <span class="font-bold text-slate-800">${t.s10Cat2}</span>
+                                </div>
+                                <span class="text-xs text-slate-400">${t.s10Files2}</span>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+
+            const data = sectionsData[sectionKey];
+            if (!data) return;
+
+            document.getElementById('tab-home').classList.add('hidden');
+            document.getElementById('tab-section-workspace').classList.remove('hidden');
+
+            document.getElementById('activeSectionTitle').innerText = data.title;
+            document.getElementById('activeSectionDesc').innerText = data.desc;
+            document.getElementById('activeSectionIcon').className = `w-14 h-14 rounded-2xl flex items-center justify-center text-2xl ${data.bg}`;
+            document.getElementById('activeSectionIcon').innerHTML = `<i class="fa-solid ${data.icon}"></i>`;
+            document.getElementById('sectionSandboxContent').innerHTML = data.html;
+
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function triggerFileInput() {
+            document.getElementById('mainFileInput').click();
+        }
+
+        document.getElementById('mainFileInput').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                alert('تم فتح الملف بنجاح: ' + e.target.files[0].name);
+                openSection('viewer');
+            }
+        });
+    </script>
 </body>
 </html>
