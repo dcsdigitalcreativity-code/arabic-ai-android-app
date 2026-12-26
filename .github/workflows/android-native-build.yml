@@ -1,0 +1,109 @@
+name: Android Native Build and Verification
+
+on:
+  push:
+    branches: [ native-android-proof-20261226 ]
+    paths:
+      - 'native-android-starter/**'
+      - '.github/workflows/android-native-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: android-native-proof
+  cancel-in-progress: false
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Install SDK and emulator image
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools' 'system-images;android-35;google_apis;x86_64'
+
+      - name: Verify toolchain
+        run: |
+          java -version
+          gradle --version
+          sdkmanager --list_installed | grep -E 'platforms;android-35|build-tools;35.0.0'
+
+      - name: Unit tests, APK build, and Android lint
+        working-directory: native-android-starter
+        run: gradle --no-daemon clean testDebugUnitTest assembleDebug lintDebug --stacktrace
+
+      - name: Compose UI test on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: gradle --no-daemon -p native-android-starter connectedDebugAndroidTest --stacktrace
+
+      - name: Verify APK contents, package ID, signature, and digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK='native-android-starter/app/build/outputs/apk/debug/app-debug.apk'
+          test -s "$APK"
+          unzip -t "$APK" >/dev/null
+          python3 - <<'PY'
+          import pathlib, zipfile
+          apk = pathlib.Path('native-android-starter/app/build/outputs/apk/debug/app-debug.apk')
+          with zipfile.ZipFile(apk) as z:
+              names = set(z.namelist())
+              required = {'AndroidManifest.xml', 'classes.dex', 'resources.arsc'}
+              missing = sorted(required - names)
+              if missing:
+                  raise SystemExit('APK missing entries: ' + ', '.join(missing))
+          print('APK_STRUCTURE_VALID', apk.stat().st_size)
+          PY
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "package: name='com.arabicengineer.starter.debug'"
+          apksigner verify --verbose "$APK"
+          sha256sum "$APK" | tee native-android-starter/app/build/outputs/apk/debug/SHA256SUMS.txt
+
+      - name: Upload verified native APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-android-debug-apk
+          path: |
+            native-android-starter/app/build/outputs/apk/debug/app-debug.apk
+            native-android-starter/app/build/outputs/apk/debug/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-android-verification-reports
+          path: |
+            native-android-starter/app/build/reports/tests/testDebugUnitTest/**
+            native-android-starter/app/build/reports/androidTests/connected/**
+            native-android-starter/app/build/reports/lint-results-debug.*
+          if-no-files-found: warn
+          retention-days: 14
