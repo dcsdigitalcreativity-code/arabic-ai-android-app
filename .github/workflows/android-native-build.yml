@@ -20,6 +20,9 @@ jobs:
   verify-and-build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -31,24 +34,23 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Set up Gradle 8.10.2
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
 
-      - name: Install SDK and emulator image
+      - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses >/dev/null
-          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools' 'system-images;android-35;google_apis;x86_64'
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            'platforms;android-35' 'build-tools;35.0.0' 'platform-tools' \
+            'system-images;android-35;google_apis;x86_64'
 
       - name: Verify toolchain
         run: |
           java -version
           gradle --version
-          sdkmanager --list_installed | grep -E 'platforms;android-35|build-tools;35.0.0'
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list_installed | grep -E 'platforms;android-35|build-tools;35.0.0'
 
       - name: Unit tests, APK build, and Android lint
         working-directory: native-android-starter
@@ -83,7 +85,7 @@ jobs:
           print('APK_STRUCTURE_VALID', apk.stat().st_size)
           PY
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "package: name='com.arabicengineer.starter.debug'"
-          apksigner verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
           sha256sum "$APK" | tee native-android-starter/app/build/outputs/apk/debug/SHA256SUMS.txt
 
       - name: Upload verified native APK
